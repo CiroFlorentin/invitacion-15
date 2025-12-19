@@ -1,0 +1,41 @@
+/* src/styles/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  /* --- TIPOGRAFÍA --- */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Lato', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  /* --- PALETA DE COLORES PERSONALIZADA --- */
+  /* Plate */
+  --color-plate-100: #f9f1d8;
+  --color-plate-400: #d4af37;
+  --color-plate-600: #aa8c2c;
+
+  /* Blue */
+  --color-blue-100: #f9f1d8;
+  --color-blue-400: #d4af37;
+  --color-blue-600: #aa8c2c;
+
+  /* Gold */
+  --color-gold-100: #f9f1d8;
+  --color-gold-400: #d4af37;
+  --color-gold-600: #aa8c2c;
+
+  /* Rose */
+  --color-rose-50: #fff0f5;
+  --color-rose-100: #ffe4e1;
+  --color-rose-500: #e6a6be;
+  --color-rose-900: #5d3a47;
+}
+
+/* Estilos globales básicos */
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}

@@ -1,0 +1,101 @@
+---
+// src/components/Countdown.astro
+interface Props {
+  targetDate: string; 
+  title?: string;
+}
+
+const { targetDate, title = "Faltan..." } = Astro.props;
+---
+
+<section class="w-full max-w-4xl mx-auto px-4 -mt-10 relative z-20 fade-up select-none">
+  <div class="bg-white/40 backdrop-blur-md border border-slate-400/20 rounded-2xl shadow-xl p-6 md:p-8 text-center">
+    
+    <h3 class="text-sky-950 uppercase tracking-[0.2em] text-sm font-bold mb-6">{title}</h3>
+
+    <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8" id="countdown" data-date={targetDate}>
+      
+      <div class="flex flex-col items-center">
+        <div class="bg-white rounded-lg w-16 h-16 md:w-24 md:h-24 flex items-center justify-center shadow-inner border border-slate-400">
+          <span class="font-serif text-2xl md:text-4xl text-gray-800 font-bold" id="days">00</span>
+        </div>
+        <span class="text-xs md:text-sm text-gray-600 mt-2 uppercase tracking-wider">Días</span>
+      </div>
+
+      <span class="text-2xl text-salte-400 font-serif pb-6">:</span>
+
+      <div class="flex flex-col items-center">
+        <div class="bg-white rounded-lg w-16 h-16 md:w-24 md:h-24 flex items-center justify-center shadow-inner border border-slate-400">
+          <span class="font-serif text-2xl md:text-4xl text-gray-800 font-bold" id="hours">00</span>
+        </div>
+        <span class="text-xs md:text-sm text-gray-600 mt-2 uppercase tracking-wider">Hs</span>
+      </div>
+
+      <span class="text-2xl text-salte-400 font-serif pb-6">:</span>
+
+      <div class="flex flex-col items-center">
+        <div class="bg-white rounded-lg w-16 h-16 md:w-24 md:h-24 flex items-center justify-center shadow-inner border border-slate-400">
+          <span class="font-serif text-2xl md:text-4xl text-gray-800 font-bold" id="minutes">00</span>
+        </div>
+        <span class="text-xs md:text-sm text-gray-600 mt-2 uppercase tracking-wider">Min</span>
+      </div>
+
+      <span class="text-2xl text-salte-400 font-serif pb-6 hidden sm:block">:</span>
+
+      <div class="flex flex-col items-center">
+        <div class="bg-white rounded-lg w-16 h-16 md:w-24 md:h-24 flex items-center justify-center shadow-inner border border-slate-400">
+          <span class="font-serif text-2xl md:text-4xl text-slate-500 font-bold" id="seconds">00</span>
+        </div>
+        <span class="text-xs md:text-sm text-gray-600 mt-2 uppercase tracking-wider">Seg</span>
+      </div>
+
+    </div>
+
+    <div id="event-started" class="hidden mt-4">
+      <p class="text-2xl font-serif text-rose-600 font-bold animate-bounce">¡Llegó el gran día! 🎉</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Lógica del contador
+  const container = document.getElementById('countdown');
+  const targetDateString = container?.dataset.date;
+
+  if (targetDateString) {
+    const targetDate = new Date(targetDateString).getTime();
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      // Elementos del DOM
+      const elDays = document.getElementById('days');
+      const elHours = document.getElementById('hours');
+      const elMinutes = document.getElementById('minutes');
+      const elSeconds = document.getElementById('seconds');
+      const elEventStarted = document.getElementById('event-started');
+
+      if (distance < 0) {
+        // El evento ya pasó
+        clearInterval(interval);
+        if (container) container.style.display = 'none';
+        if (elEventStarted) elEventStarted.classList.remove('hidden');
+        return;
+      }
+
+      // Cálculos matemáticos
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Actualizar DOM
+      if (elDays) elDays.innerText = days.toString().padStart(2, '0');
+      if (elHours) elHours.innerText = hours.toString().padStart(2, '0');
+      if (elMinutes) elMinutes.innerText = minutes.toString().padStart(2, '0');
+      if (elSeconds) elSeconds.innerText = seconds.toString().padStart(2, '0');
+
+    }, 1000);
+  }
+</script>

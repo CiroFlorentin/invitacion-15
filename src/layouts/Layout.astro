@@ -30,7 +30,7 @@ const { title } = Astro.props;
 		<title>{title}</title>
 	</head>
 	
-	<body class="min-h-screen text-gray-800 font-sans selection:bg-sky-200 overflow-x-hidden relative">
+	<body class="min-h-screen text-gray-800 font-sans selection:bg-sky-200 overflow-x-hidden relative is-locked">
         
         <div class="fixed inset-0 w-full h-full -z-10 pointer-events-none bg-gradient-to-br from-white via-sky-50/50 to-slate-100">
             <div class="absolute top-10 left-10 w-64 h-64 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
@@ -84,33 +84,40 @@ const { title } = Astro.props;
             .animation-delay-4000 { animation-delay: 4s; }
         </style>
 
-            <script>
+        <script>
     import { inView, animate } from "motion";
 
-    const safeAnimate = (selector: string, keyframes: any) => {
-        const elements = document.querySelectorAll(selector);
-        
-        elements.forEach((element) => {
-            const delay = Number((element as HTMLElement).dataset.delay) || 0;
+    const initAnimations = () => {
+        const safeAnimate = (selector: string, keyframes: any) => {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach((element) => {
+                const delay = Number((element as HTMLElement).dataset.delay) || 0;
+                inView(element, () => {
+                    animate(
+                        element,
+                        keyframes,
+                        { 
+                            delay: delay, 
+                            duration: 0.8, 
+                            easing: [0.17, 0.55, 0.55, 1] 
+                        } as any
+                    );
+                    return; 
+                }, { amount: 0.3 }); 
+            });
+        };
 
-            inView(element, () => {
-                animate(
-                    element,
-                    keyframes,
-                    { 
-                        delay: delay,
-                        duration: 0.8, 
-                        easing: [0.17, 0.55, 0.55, 1] 
-                    } as any
-                );
-                return; 
-            }, { amount: 0.3 }); 
-        });
+
+        safeAnimate('.animate-fade-up', { opacity: 1, transform: "translateY(0px)" });
+        safeAnimate('.animate-zoom-in', { opacity: 1, transform: "scale(1)" });
     };
-
-    // Tus configuraciones siguen igual
-    safeAnimate('.animate-fade-up', { opacity: 1, transform: "translateY(0px)" });
-    safeAnimate('.animate-zoom-in', { opacity: 1, transform: "scale(1)" });
+    if (document.getElementById('welcome-overlay')) {
+        document.addEventListener('start-experience', () => {
+            setTimeout(initAnimations, 300);
+        });
+    } else {
+        initAnimations();
+    }
 </script>
     </body>
 </html>

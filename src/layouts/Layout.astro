@@ -19,73 +19,98 @@ const { title } = Astro.props;
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-		<meta property="og:title" content="Mis 15 Años - Caty" />
-		<meta property="og:description" content="Estás invitado a compartir mi noche mágica. Toca aquí para ver los detalles." />
-		<meta property="og:image" content="/foto-portada.jpg" /> 
+		<!-- WhatsApp -->
 		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://invitacion-15-psi.vercel.app/" />
+		<meta property="og:title" content="¡Estás invitado a mis 15! - Catalina" />
+		<meta property="og:description" content="Estás invitado a compartir mi noche mágica. Toca aquí para ver los detalles." />
+		<meta property="og:image" content="https://invitacion-15-psi.vercel.app/preview.jpg" /> 
+		
 		
 		<title>{title}</title>
 	</head>
 	
 	<body class="min-h-screen text-gray-800 font-sans selection:bg-sky-200 overflow-x-hidden relative">
-		
-		<div class="fixed inset-0 w-full h-full -z-10 pointer-events-none bg-gradient-to-br from-white via-sky-50/50 to-slate-100">
-			<div class="absolute top-10 left-10 w-64 h-64 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-			<div class="absolute top-10 right-10 w-64 h-64 bg-gold-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-			<div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
-		</div>
+        
+        <div class="fixed inset-0 w-full h-full -z-10 pointer-events-none bg-gradient-to-br from-white via-sky-50/50 to-slate-100">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-10 right-10 w-64 h-64 bg-gold-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
 
-		<slot />
+        <slot />
 
-		<footer class="text-center py-8 text-gray-400 text-sm relative z-10">
-			<p>Hecho con ❤️ para mis 15</p>
-		</footer>
+        <footer class="text-center py-8 text-gray-400 text-sm relative z-10">
+            <p>Hecho con ❤️ para mis 15</p>
+        </footer>
 
-		<style>
-			/* Animaciones de las burbujas */
-			@keyframes blob {
-				0% { transform: translate(0px, 0px) scale(1); }
-				33% { transform: translate(30px, -50px) scale(1.1); }
-				66% { transform: translate(-20px, 20px) scale(0.9); }
-				100% { transform: translate(0px, 0px) scale(1); }
-			}
-			.animate-blob {
-				animation: blob 7s infinite;
-			}
-			.animation-delay-2000 { animation-delay: 2s; }
-			.animation-delay-4000 { animation-delay: 4s; }
-		</style>
-		<style is:global>
-  /* Clase inicial: invisible y un poco más abajo */
-  @keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.animate-gradient-x {
-  background-size: 200% auto;
-  animation: gradient-x 4s linear infinite;
-}
-  .fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
-  }
-  /* Clase final: visible y en su lugar */
-  .fade-up.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-<script>
-         const observer = new IntersectionObserver((entries) => {
-    		entries.forEach((entry) => {
-      		if (entry.isIntersecting) {
-        		entry.target.classList.add('show');
-      		}
-    		});
-   		});
-		const hiddenElements = document.querySelectorAll('.fade-up');
-		hiddenElements.forEach((el) => observer.observe(el));	
-    </script>
-	</body>
+        <style is:global>
+            .animate-fade-up {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .animate-zoom-in {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            .bg-silver-gradient {
+                background-image: linear-gradient(
+                    90deg,
+                    #52525b 0%,
+                    #a1a1aa 20%,
+                    #ffffff8f 50%,
+                    #a1a1aa 80%,
+                    #52525b 100%
+                );
+            }
+
+            @keyframes blob {
+                0% { transform: translate(0px, 0px) scale(1); }
+                33% { transform: translate(30px, -50px) scale(1.1); }
+                66% { transform: translate(-20px, 20px) scale(0.9); }
+                100% { transform: translate(0px, 0px) scale(1); }
+            }
+            @keyframes gradient-x {
+                0%, 100% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+            }
+            .animate-gradient-x {
+                background-size: 200% auto;
+                animation: gradient-x 3s linear infinite;
+            }
+            .animate-blob { animation: blob 7s infinite; }
+            .animation-delay-2000 { animation-delay: 2s; }
+            .animation-delay-4000 { animation-delay: 4s; }
+        </style>
+
+            <script>
+    import { inView, animate } from "motion";
+
+    const safeAnimate = (selector: string, keyframes: any) => {
+        const elements = document.querySelectorAll(selector);
+        
+        elements.forEach((element) => {
+            const delay = Number((element as HTMLElement).dataset.delay) || 0;
+
+            inView(element, () => {
+                animate(
+                    element,
+                    keyframes,
+                    { 
+                        delay: delay,
+                        duration: 0.8, 
+                        easing: [0.17, 0.55, 0.55, 1] 
+                    } as any
+                );
+                return; 
+            }, { amount: 0.3 }); 
+        });
+    };
+
+    // Tus configuraciones siguen igual
+    safeAnimate('.animate-fade-up', { opacity: 1, transform: "translateY(0px)" });
+    safeAnimate('.animate-zoom-in', { opacity: 1, transform: "scale(1)" });
+</script>
+    </body>
 </html>

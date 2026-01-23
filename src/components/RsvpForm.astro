@@ -133,8 +133,6 @@
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-
-            // TypeScript ahora sabe que es un botón gracias al 'as HTMLButtonElement'
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
@@ -142,52 +140,49 @@
             loadingDiv?.classList.remove('hidden');
 
             const formData = new FormData(form);
-            const data = new FormData();
+            const data = new URLSearchParams();
 
-            // --- CORRECCIÓN DE TIPOS PARA FORMDATA ---
-            // formData.get devuelve 'FormDataEntryValue | null'. 
-            // Usamos 'as string' para asegurar que es texto.
-            
-            // 1. Nombre
-            const nombre = formData.get('nombre') as string;
-            data.append('nombre', nombre);
+// 1. Nombre
+data.append('nombre', formData.get('nombre') as string);
 
-            // 2. Asistencia
-            const confirmacionVal = formData.get('confirmacion') as string;
-            const asiste = confirmacionVal === 'si';
-            data.append('asistencia', asiste ? 'SÍ' : 'NO');
+// 2. Asistencia
+const confirmacionVal = formData.get('confirmacion') as string;
+const asiste = confirmacionVal === 'si';
+data.append('asistencia', asiste ? 'SÍ' : 'NO');
 
-            // 3. Lógica condicional
-            if (asiste) {
-                // Convertimos explícitamente a string para evitar el error de "Overload matches"
-                const acomp = formData.get('acompaniantes') as string;
-                data.append('acompaniantes', acomp);
+// 3. Lógica condicional
+if (asiste) {
+    const acomp = formData.get('acompaniantes') as string;
+    data.append('acompaniantes', acomp === 'voy solo/a' ? '0' : acomp);
+    const mensajeRaw = (formData.get('mensaje') as string).trim();
+    data.append('mensaje', mensajeRaw === '' ? '' : mensajeRaw);
+    
+    const tieneAlergia = formData.get('tiene_alergia') as string;
+    data.append('alergia', tieneAlergia === 'si' ? 'SÍ' : 'NO');
 
-                const msg = formData.get('mensaje') as string;
-                data.append('mensaje', msg);
+    if (tieneAlergia === 'si') {
+        const detalleRaw = (formData.get('detalle_alergia') as string).trim();
+        data.append('detalle alergia', detalleRaw === "" ? "" : detalleRaw);
+    }
+    else {
+        data.append('detalle alergia', '');
+    }
+} else {
+    data.append('acompaniantes', '0');
+    data.append('mensaje', '');
+    data.append('alergia', '');
+    data.append('detalle alergia', '');
+}
 
-                const tieneAlergia = formData.get('tiene_alergia') as string;
-                data.append('alergia', tieneAlergia === 'si' ? 'SÍ' : 'NO');
-                
-                const detalleAlergia = formData.get('detalle_alergia') as string;
-                data.append('detalle alergia', detalleAlergia);
-            } else {
-                // Valores por defecto strings
-                data.append('acompaniantes', '0');
-                data.append('mensaje', '-');
-                data.append('alergia', '-');
-                data.append('detalle alergia', '-');
-            }
-
-            try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: data
-                });
+try {
+    const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: data 
+    });
 
                 if (response.ok) {
                     loadingDiv?.classList.add('hidden');
-                    form.style.display = 'none'; // Aquí 'form' ya es HTMLFormElement, así que tiene style
+                    form.style.display = 'none'; 
                     successDiv?.classList.remove('hidden');
 
                     if (!asiste && successDiv) {
@@ -201,10 +196,8 @@
                 }
 
             } catch (error) {
-                // TypeScript: 'error' es 'unknown'. Hay que castearlo o verificarlo.
                 console.error("Error!", error);
                 
-                // Forma segura de leer el mensaje de error
                 let errorMessage = "Hubo un error desconocido";
                 if (error instanceof Error) {
                     errorMessage = error.message;

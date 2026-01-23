@@ -77,40 +77,37 @@
 </section>
 
 <script>
-    import { db } from "../firebase/client"; 
-    import { collection, addDoc } from "firebase/firestore";
+    const SCRIPT_URL = import.meta.env.PUBLIC_SHEETS_URL; 
+    const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+    const loadingDiv = document.getElementById('loading') as HTMLDivElement | null;
+    const successDiv = document.getElementById('success') as HTMLDivElement | null;
 
-    // Elementos Generales
-    const form = document.getElementById('rsvp-form');
-    const submitBtn = document.getElementById('submit-btn');
-    const loadingDiv = document.getElementById('loading');
-    const successDiv = document.getElementById('success');
-
-    // Elementos de lógica
-    const selectConfirmacion = document.getElementById('confirmacion');
-    const contenedorAsistencia = document.getElementById('campos-asistencia');
+    // Elementos de lógica condicional
+    const selectConfirmacion = document.getElementById('confirmacion') as HTMLSelectElement | null;
+    const contenedorAsistencia = document.getElementById('campos-asistencia') as HTMLDivElement | null;
     
-    // Inputs que son requeridos pero deben dejar de serlo si se ocultan
-    const selectAcompaniantes = document.getElementById('acompaniantes');
-    const selectAlergiaInput = document.getElementById('tiene_alergia');
+    // Inputs condicionales
+    const selectAcompaniantes = document.getElementById('acompaniantes') as HTMLSelectElement | null;
+    const selectAlergiaInput = document.getElementById('tiene_alergia') as HTMLSelectElement | null;
+    
+    const divDetalleAlergia = document.getElementById('detalle-alergia-container') as HTMLDivElement | null;
+    // Ojo: Es HTMLTextAreaElement para textareas
+    const textAreaAlergia = document.getElementById('detalle_alergia') as HTMLTextAreaElement | null;
 
-    // Elementos Alergia Detalle
-    const divDetalleAlergia = document.getElementById('detalle-alergia-container');
-    const textAreaAlergia = document.getElementById('detalle_alergia');
 
-
-    // --- 1. LÓGICA MOSTRAR/OCULTAR CAMPOS SEGÚN ASISTENCIA ---
+    // 2. LÓGICA DE VISIBILIDAD
     if (selectConfirmacion && contenedorAsistencia) {
         selectConfirmacion.addEventListener('change', (e) => {
-            const vaAAsistir = e.target.value === 'si';
+            // TypeScript no sabe que e.target es un select, hay que decírselo
+            const target = e.target as HTMLSelectElement; 
+            const vaAAsistir = target.value === 'si';
 
             if (vaAAsistir) {
-                // Si asiste: Mostramos campos y reactivamos 'required'
                 contenedorAsistencia.classList.remove('hidden');
                 selectAcompaniantes?.setAttribute('required', 'true');
                 selectAlergiaInput?.setAttribute('required', 'true');
             } else {
-                // No asiste: Ocultamos campos y quitamos 'required' para poder enviar el form
                 contenedorAsistencia.classList.add('hidden');
                 selectAcompaniantes?.removeAttribute('required');
                 selectAlergiaInput?.removeAttribute('required');
@@ -118,11 +115,12 @@
         });
     }
 
-    // --- 2. LÓGICA DETALLE ALERGIA (Tu lógica original) ---
     if (selectAlergiaInput && divDetalleAlergia) {
         selectAlergiaInput.addEventListener('change', (e) => {
-            if (e.target.value === 'si') {
+            const target = e.target as HTMLSelectElement;
+            if (target.value === 'si') {
                 divDetalleAlergia.classList.remove('hidden');
+                // Optional chaining para evitar error si es null
                 setTimeout(() => textAreaAlergia?.focus(), 100); 
             } else {
                 divDetalleAlergia.classList.add('hidden');
@@ -131,60 +129,93 @@
         });
     }
 
-    // --- 3. ENVÍO DEL FORMULARIO ---
+    // 3. ENVÍO DEL FORMULARIO
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            if (submitBtn) submitBtn.disabled = true;
-            submitBtn?.classList.add('opacity-50', 'cursor-not-allowed');
+            // TypeScript ahora sabe que es un botón gracias al 'as HTMLButtonElement'
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
             loadingDiv?.classList.remove('hidden');
 
             const formData = new FormData(form);
+            const data = new FormData();
+
+            // --- CORRECCIÓN DE TIPOS PARA FORMDATA ---
+            // formData.get devuelve 'FormDataEntryValue | null'. 
+            // Usamos 'as string' para asegurar que es texto.
             
-            // Datos básicos
-            const nombre = formData.get('nombre');
-            const confirmacionVal = formData.get('confirmacion'); // 'si' o 'no'
+            // 1. Nombre
+            const nombre = formData.get('nombre') as string;
+            data.append('nombre', nombre);
+
+            // 2. Asistencia
+            const confirmacionVal = formData.get('confirmacion') as string;
             const asiste = confirmacionVal === 'si';
+            data.append('asistencia', asiste ? 'SÍ' : 'NO');
 
-            // Datos condicionales (Si no asiste, forzamos valores vacíos o cero)
-            const acompaniantes = asiste ? Number(formData.get('acompaniantes')) : 0;
-            const mensaje = asiste ? formData.get('mensaje') : "";
-            const tieneAlergia = asiste ? formData.get('tiene_alergia') : "no";
-            const detalleAlergia = asiste ? formData.get('detalle_alergia') : "";
+            // 3. Lógica condicional
+            if (asiste) {
+                // Convertimos explícitamente a string para evitar el error de "Overload matches"
+                const acomp = formData.get('acompaniantes') as string;
+                data.append('acompaniantes', acomp);
 
-            // Armar mensaje final
-            let mensajeFinal = mensaje;
-            if (asiste && tieneAlergia === 'si' && detalleAlergia) {
-                mensajeFinal += `\n[RESTRICCIÓN ALIMENTARIA: ${detalleAlergia}]`;
+                const msg = formData.get('mensaje') as string;
+                data.append('mensaje', msg);
+
+                const tieneAlergia = formData.get('tiene_alergia') as string;
+                data.append('alergia', tieneAlergia === 'si' ? 'SÍ' : 'NO');
+                
+                const detalleAlergia = formData.get('detalle_alergia') as string;
+                data.append('detalle alergia', detalleAlergia);
+            } else {
+                // Valores por defecto strings
+                data.append('acompaniantes', '0');
+                data.append('mensaje', '-');
+                data.append('alergia', '-');
+                data.append('detalle alergia', '-');
             }
 
             try {
-                await addDoc(collection(db, "invitados"), {
-                    nombre,
-                    acompaniantes,
-                    mensaje: mensajeFinal,
-                    asistencia: asiste, // Guardamos booleano true/false
-                    fechaConfirmacion: new Date()
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: data
                 });
 
-                loadingDiv?.classList.add('hidden');
-                form.style.display = 'none';
-                successDiv?.classList.remove('hidden');
+                if (response.ok) {
+                    loadingDiv?.classList.add('hidden');
+                    form.style.display = 'none'; // Aquí 'form' ya es HTMLFormElement, así que tiene style
+                    successDiv?.classList.remove('hidden');
 
-                // Opcional: Cambiar mensaje de éxito si dijo que NO
-                if (!asiste && successDiv) {
-                    successDiv.innerHTML = `
-                        <p class="font-bold text-xl mb-2">Gracias por avisar</p>
-                        <p>Lamentamos que no puedas asistir.</p>
-                    `;
+                    if (!asiste && successDiv) {
+                        successDiv.innerHTML = `
+                            <p class="font-bold text-xl mb-2">Gracias por avisar</p>
+                            <p>Lamentamos que no puedas asistir.</p>
+                        `;
+                    }
+                } else {
+                    throw new Error('Error en la respuesta del script');
                 }
 
             } catch (error) {
-                console.error("Error:", error);
-                alert("Hubo un error al conectar con el servidor.");
-                if (submitBtn) submitBtn.disabled = false;
-                submitBtn?.classList.remove('opacity-50', 'cursor-not-allowed');
+                // TypeScript: 'error' es 'unknown'. Hay que castearlo o verificarlo.
+                console.error("Error!", error);
+                
+                // Forma segura de leer el mensaje de error
+                let errorMessage = "Hubo un error desconocido";
+                if (error instanceof Error) {
+                    errorMessage = error.message;
+                }
+                
+                alert("Error al enviar: " + errorMessage);
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
                 loadingDiv?.classList.add('hidden');
             }
         });

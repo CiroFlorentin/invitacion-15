@@ -5,7 +5,9 @@ const fotos = [
   "/carrusel/foto1.jpg",
   "/carrusel/foto2.jpg",
   "/carrusel/foto3.jpg",
-
+  "/carrusel/foto4.jpg",
+  "/carrusel/foto5.jpg",
+  "/carrusel/foto6.jpg",
 ];
 ---
 
@@ -21,7 +23,7 @@ const fotos = [
         
         {fotos.map((rutaFoto) => (
           <div class="swiper-slide bg-gray-100">
-            <img src={rutaFoto} alt="Foto de la cumpleañera" class="w-full h-full object-cover" loading="lazy" />
+            <img src={rutaFoto} alt="Foto de la cumpleañera" class="w-full h-full object-top object-cover" loading="lazy" />
              </div>
         ))}
 

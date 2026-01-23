@@ -1,31 +1,37 @@
 ---
-// src/components/InfoCards.astro
+import { Shirt, Gift } from '@lucide/astro';
 ---
+
 <section data-delay="0.6" class="animate-fade-up max-w-4xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-6 mb-20 select-none">
-    
-    <div class="bg-white/40 backdrop-blur-sm border border-white/60 p-6 rounded-xl text-center shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
-        <div class="text-4xl mb-4">👗👔</div>
-        <h3 class="font-serif text-xl text-sky-950/50 font-bold mb-2">Dress Code</h3>
-        <p class="text-gray-700 font-sans">Elegante</p>
-        <p class="text-xs text-gray-500 mt-2">Evitar el uso del color azul y plateado</p>
+  <div class="bg-white/40 backdrop-blur-sm border border-white/60 p-6 rounded-xl text-center shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+    <div class="text-4xl mb-4 flex justify-center">
+      <Shirt size={48} class="text-platinum-500/50" />
     </div>
+    <h3 class="font-serif text-xl text-sky-950/50 font-bold mb-2">Dress Code</h3>
+    <p class="text-gray-700 font-sans">Elegante</p>
+    <p class="text-xs text-gray-500 mt-2">Evitar el uso del color azul y plateado</p>
+  </div>
 
-    <div class="bg-white/40 backdrop-blur-sm border border-white/60 p-6 rounded-xl text-center shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
-        <div class="text-4xl mb-4">🎁</div>
-        <h3 class="font-serif text-xl text-sky-950/50 font-bold mb-2">Regalos</h3>
-        <p class="text-gray-700 font-sans mb-4">El mejor regalo es tu presencia.</p>
-        <p class="text-gray-700 font-sans mb-4">Pero si querés aportar algo...</p>
-        <button onclick="document.getElementById('cbu-modal').showModal()" class="text-xs uppercase tracking-widest border-b border-slate-400 text-slate-600 hover:text-slate-800 pb-1">
-            Ver datos de transferencia
-        </button>
+  <div class="bg-white/40 backdrop-blur-sm border border-white/60 p-6 rounded-xl text-center shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+    <div class="text-4xl mb-4 flex justify-center">
+      <Gift size={48} class="text-platinum-500/50" />
     </div>
+    <h3 class="font-serif text-xl text-sky-950/50 font-bold mb-2">Regalos</h3>
+    <p class="text-gray-700 font-sans mb-4">El mejor regalo es tu presencia.</p>
+    <p class="text-gray-700 font-sans mb-4">Pero si querés aportar algo...</p>
+    <button onclick="document.getElementById('cbu-modal').showModal()" class="text-xs uppercase tracking-widest border-b border-slate-400 text-slate-600 hover:text-slate-800 pb-1">
+      Ver datos de transferencia
+    </button>
+  </div>
 
-    <dialog id="cbu-modal" class="p-8 rounded-2xl shadow-2xl border border-slate-100 bg-white/50 backdrop-blur-sm fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  z-50">
-        <h3 class="font-serif text-2xl text-slate-600 mb-4">Mis Datos</h3>
-        <p class="mb-2 text-slate-600"><strong>Alias:</strong> catu.florentin</p>
-        <p class="mb-4 text-slate-600"><strong>CBU:</strong> 0000003100071114249364</p>
-        <form method="dialog">
-            <button class="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm uppercase tracking-widest hover:bg-gray-700 transition">Cerrar</button>
-        </form>
-    </dialog>
+  <dialog id="cbu-modal" class="p-8 rounded-2xl shadow-2xl border border-slate-100 bg-white/50 backdrop-blur-sm fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+    <h3 class="font-serif text-2xl text-slate-600 mb-4">Mis Datos</h3>
+    <p class="mb-2 text-slate-600"><strong>Alias:</strong> catu.florentin</p>
+    <p class="mb-4 text-slate-600"><strong>CBU:</strong> 0000003100071114249364</p>
+    <form method="dialog">
+      <button class="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm uppercase tracking-widest hover:bg-gray-700 transition">
+        Cerrar
+      </button>
+    </form>
+  </dialog>
 </section>

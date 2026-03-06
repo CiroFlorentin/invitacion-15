@@ -4,75 +4,8 @@
 
 <section class="max-w-3xl mx-auto px-4 pb-20 select-none">
     <div data-delay="0.5" class="animate-fade-up bg-white rounded-2xl p-8 shadow-2xl border-t-4 border-sky-400/20 relative overflow-hidden">
-        <h2 class="font-serif text-3xl text-center text-gray-800 mb-2 ">Confirmación de Asistencia</h2>
-        <p class="text-center text-gray-500 mb-8 text-sm">Por favor confirmar antes del 27 de febrero</p>
-
-        <form id="rsvp-form" class="space-y-6 relative z-10">
-    <div class="block">
-        <label class="block text-gray-700 text-sm font-bold mb-2 uppercase tracking-wide" for="confirmacion">¿Podrás asistir?</label>
-        <select id="confirmacion" name="confirmacion" required 
-            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:bg-white transition placeholder-gray-300">
-            <option value="si">Sí</option>
-            <option value="no">No</option>
-        </select>
-    </div>
-
-    <div>
-        <label class="block text-gray-700 text-sm font-bold mb-2 uppercase tracking-wide" for="nombre">Nombre y Apellido</label>
-        <input type="text" id="nombre" name="nombre" required 
-            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:bg-white transition placeholder-gray-300" 
-            placeholder="Ej: Juan Pérez">
-    </div>
-
-    <div id="campos-asistencia" class="space-y-6 transition-all duration-500 ease-in-out">
-        
-        <div>
-            <label class="block text-gray-700 text-sm font-bold mb-2 uppercase tracking-wide" for="acompaniantes">¿Con cuántas personas?</label>
-            <select id="acompaniantes" name="acompaniantes" required
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:bg-white transition">
-                <option value="0">Voy solo/a</option>
-                <option value="1">Voy con 1 persona</option>
-                <option value="2">Voy con 2 personas</option>
-                <option value="3">Voy con 3 personas</option>
-                <option value="4">Voy con 4 personas</option>
-            </select>
-        </div>
-
-        <div class="p-4 bg-sky-50 rounded-xl border border-sky-100">
-            <label class="block text-gray-700 text-sm font-bold mb-2 uppercase tracking-wide" for="tiene_alergia">
-                ¿Tienes alguna restricción alimenticia?
-            </label>
-            <select id="tiene_alergia" name="tiene_alergia" autocomplete="off" required
-                class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 transition">
-                <option selected value="no">No, como de todo</option>
-                <option value="si">Sí, tengo restricciones</option>
-            </select>
-
-            <div id="detalle-alergia-container" class="hidden mt-4 transition-all duration-300 ease-in-out">
-                <label class="block text-gray-600 text-xs font-bold mb-2 uppercase tracking-wide" for="detalle_alergia">
-                    Indícanos cuáles
-                </label>
-                <textarea id="detalle_alergia" name="detalle_alergia" rows="2" 
-                    class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 transition placeholder-gray-300"></textarea>
-            </div>
-        </div>
-
-        <div>
-            <label class="block text-gray-700 text-sm font-bold mb-2 uppercase tracking-wide" for="mensaje">Canción o Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="2" 
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:bg-white transition placeholder-gray-300"
-                placeholder="¡Recomiéndanos una canción para bailar!"></textarea>
-        </div>
-    </div> <button type="submit" id="submit-btn" class="w-full bg-gray-900 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-gray-800 transition duration-300 flex justify-center items-center gap-2">
-        Enviar Confirmación
-    </button>
-</form>
-
-        <div id="loading" class="hidden text-center mt-4 text-rose-500 font-bold">Enviando confirmación...</div>
-        <div id="success" class="hidden mt-6 bg-green-50 border border-green-200 text-green-700 p-6 rounded-lg text-center animate-fade-in">
-            <p class="font-bold text-xl mb-2">¡Gracias por confirmar!</p>
-            <p>Tu lugar ha sido reservado.</p>
-        </div>
+        <h2 class="font-serif text-4xl md:text-5xl text-slate-700 mb-8 tracking-widest uppercase text-center mt-8">Invitaciones<br/>Cerradas</h2>
+        <p class="text-center text-gray-500 mb-8 text-lg">El plazo para confirmar asistencia ha finalizado.</p>
     </div>
 </section>
 

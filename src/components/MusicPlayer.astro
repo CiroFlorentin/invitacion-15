@@ -4,8 +4,11 @@
 ---
 
 <div id="welcome-screen" class="fixed inset-0 z-[100] bg-white/90 backdrop-blur-xl flex flex-col items-center justify-center transition-opacity duration-700 select-none">
-    <div data-delay="0.2" class="text-center p-6 animate-zoom-in">
-        <h1 class="font-serif text-4xl md:text-6xl text-slate-700 mb-8 tracking-widest uppercase text-center">Invitaciones<br/>Cerradas</h1>
+    <div class="text-center p-6 welcome-zoom-in">
+        <h1 class="font-serif text-3xl md:text-5xl text-slate-700 mb-8 tracking-widest uppercase text-center px-4">Bienvenido a los 15 de Caty</h1>
+        <button id="btn-enter" class="mt-8 px-8 py-3 bg-white/50 border border-slate-300 rounded-full font-serif text-slate-700 tracking-widest hover:bg-slate-800 hover:text-white transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(0,0,0,0.1)] hover:shadow-[0_0_25px_rgba(0,0,0,0.2)]">
+            ENTRAR
+        </button>
 
     </div>
 </div>
@@ -46,6 +49,8 @@
             });
 
             welcomeScreen.classList.add('opacity-0', 'pointer-events-none');
+            // Dispatch event to start animations and unlock scroll
+            document.dispatchEvent(new Event('start-experience'));
 
             setTimeout(() => {
                 musicBtn.classList.remove('opacity-0', 'translate-y-10');
@@ -86,5 +91,13 @@
     }
     .animate-fade-in-up {
         animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes welcomeZoomIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .welcome-zoom-in {
+        animation: welcomeZoomIn 1.5s ease-out forwards;
     }
 </style>
